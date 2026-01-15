@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Warkop Asikin Aje</title>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 0;
+    }
+
+    header {
+      background: #c0392b;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .menu-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .menu-item {
+      background: #fff;
+      border-radius: 10px;
+      margin: 10px;
+      width: 250px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+      overflow: hidden;
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .menu-info {
+      padding: 15px;
+      text-align: center;
+    }
+
+    .menu-info h3 {
+      margin: 0;
+      font-size: 18px;
+    }
+
+    .price {
+      color: #27ae60;
+      font-weight: bold;
+      margin: 8px 0;
+    }
+
+    button {
+      background: #27ae60;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #1e8048;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Warkop Asikin Aje</h1>
+  <p>Menu Makanan & Minuman</p>
+</header>
+
+<section class="menu-section" id="menu"></section>
+
+<script>
+  const whatsappNumber = "6282311870783";
+
+  const menu = [
+    { name: "Indomie Goreng Telur", price: 12000, img: "https://th.bing.com/th/id/OIP.6FJ3iqDm1tUg62uIj_osUgHaFj" },
+    { name: "Indomie Kuah + Kornet", price: 15000, img: "https://th.bing.com/th/id/OIP.y_hkpYxAHOsbX0gMS0RuOQHaD4" },
+    { name: "Nasi Goreng Kampung", price: 18000, img: "https://th.bing.com/th/id/OIP.AKaX338dwZqpCvTtKpWyMQHaE7" },
+    { name: "Ayam Geprek + Nasi", price: 20000, img: "https://th.bing.com/th/id/OIP.QImcNQjnHi-GMmMUwCX3NQHaHa" },
+    { name: "Roti Bakar Coklat Keju", price: 14000, img: "https://th.bing.com/th/id/OIP.DOoq4Czm-xbGCnvkeQKo4gHaEo" },
+    { name: "Kentang Goreng", price: 12000, img: "https://th.bing.com/th/id/OIP.OIDzOryBXwU65jIEtVcjwAHaFC" },
+    { name: "Kopi Kapal Api Panas", price: 6000, img: "https://th.bing.com/th/id/OIP.W2Maaf8xNbCz6R61dpiMLQHaE8" },
+    { name: "Es Teh Manis", price: 5000, img: "https://th.bing.com/th/id/OIP.1MdcZzDoGk-QqOIJiLQJLwHaHa" },
+    { name: "Teh Tarik", price: 8000, img: "https://th.bing.com/th/id/OIP.142yUuq7BCLbxjN8j8Cp4QHaHa" },
+    { name: "Good Day Cappuccino", price: 9000, img: "https://th.bing.com/th/id/OIP.64wg8vCAuje79C4HESxEPwAAAA" },
+    { name: "Es Jeruk Segar", price: 7000, img: "https://th.bing.com/th/id/OIP.iAUi0LxLI2l-75m0tGX7KgHaG6" },
+    { name: "Susu Milo Dingin", price: 10000, img: "https://th.bing.com/th/id/OIP.2DXYxJQzQ8z0n1-WiAcaQAAAAA" }
+  ];
+
+  const menuContainer = document.getElementById("menu");
+
+  menu.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "menu-item";
+    card.innerHTML = `
+      <img src="${item.img}" alt="${item.name}">
+      <div class="menu-info">
+        <h3>${item.name}</h3>
+        <p class="price">Rp ${item.price.toLocaleString()}</p>
+        <button onclick="pesan('${item.name}', ${item.price})">Pesan Sekarang</button>
+      </div>
+    `;
+    menuContainer.appendChild(card);
+  });
+
+  function pesan(name, price) {
+    const text = encodeURIComponent(
+      `Halo kak, saya mau pesan:\n${name}\nHarga: Rp ${price.toLocaleString()}`
+    );
+    window.open(`https://wa.me/${whatsappNumber}?text=${text}`, "_blank");
+  }
+</script>
+
+</body>
+</html>
